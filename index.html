@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PrimeCart Solutions | Ecommerce Growth Agency</title>
+    <meta
+      name="description"
+      content="PrimeCart Solutions helps ecommerce brands build, launch, and scale high-converting online stores."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-primary: #050b1d;
+        --bg-secondary: #0a1633;
+        --navy-soft: #10224a;
+        --royal-blue: #2d5bff;
+        --royal-blue-2: #1f45d6;
+        --cyan-glow: #79d7ff;
+        --text-primary: #f4f8ff;
+        --text-secondary: #b8c6e4;
+        --card-bg: rgba(19, 39, 82, 0.45);
+        --card-border: rgba(170, 210, 255, 0.2);
+        --shadow: 0 20px 45px rgba(2, 8, 25, 0.45);
+        --radius-lg: 20px;
+        --radius-md: 14px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: linear-gradient(180deg, #06122b 0%, #071733 52%, #071a37 100%);
+        color: var(--text-primary);
+        line-height: 1.6;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      body::before,
+      body::after {
+        content: '';
+        position: fixed;
+        pointer-events: none;
+        z-index: -1;
+        border-radius: 50%;
+        filter: blur(70px);
+      }
+
+      body::before {
+        width: 340px;
+        height: 340px;
+        top: -80px;
+        left: -90px;
+        background: rgba(121, 215, 255, 0.09);
+      }
+
+      body::after {
+        width: 420px;
+        height: 420px;
+        right: -120px;
+        top: 90px;
+        background: rgba(45, 91, 255, 0.14);
+      }
+
+      .container {
+        width: min(1140px, 92%);
+        margin: 0 auto;
+      }
+
+      section {
+        padding: 90px 0;
+      }
+
+      .section-title {
+        font-size: clamp(1.85rem, 1.1rem + 2vw, 2.6rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 14px;
+      }
+
+      .section-subtitle {
+        color: var(--text-secondary);
+        max-width: 620px;
+        margin-bottom: 36px;
+      }
+
+      .glass {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        text-decoration: none;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        border-radius: 999px;
+        padding: 12px 24px;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        cursor: pointer;
+        font-size: 0.96rem;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn-primary {
+        color: #ffffff;
+        background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-2));
+        box-shadow: 0 12px 30px rgba(45, 91, 255, 0.35);
+      }
+
+      .btn-primary:hover {
+        box-shadow: 0 16px 34px rgba(45, 91, 255, 0.45);
+      }
+
+      .btn-outline {
+        color: var(--text-primary);
+        border: 1px solid rgba(167, 200, 255, 0.5);
+        background: rgba(14, 30, 63, 0.45);
+      }
+
+      .btn-outline:hover {
+        background: rgba(30, 60, 116, 0.55);
+        box-shadow: 0 10px 22px rgba(13, 34, 75, 0.35);
+      }
+
+      .navbar-wrap {
+        position: sticky;
+        top: 16px;
+        z-index: 100;
+        padding-top: 18px;
+      }
+
+      .navbar {
+        border-radius: 999px;
+        padding: 12px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        text-decoration: none;
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 1.05rem;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+      }
+
+      .menu {
+        display: flex;
+        list-style: none;
+        gap: clamp(14px, 3vw, 28px);
+      }
+
+      .menu a {
+        text-decoration: none;
+        color: var(--text-secondary);
+        font-weight: 500;
+        transition: color 0.25s ease;
+      }
+
+      .menu a:hover {
+        color: #ffffff;
+      }
+
+      .hero {
+        padding-top: 72px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: center;
+        gap: 40px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(166, 206, 255, 0.42);
+        color: #c8dbff;
+        font-size: 0.84rem;
+        margin-bottom: 20px;
+        background: rgba(15, 35, 74, 0.45);
+      }
+
+      h1 {
+        font-size: clamp(2.15rem, 1.25rem + 2.8vw, 3.7rem);
+        line-height: 1.12;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        margin-bottom: 18px;
+      }
+
+      .hero p {
+        color: var(--text-secondary);
+        max-width: 560px;
+        margin-bottom: 30px;
+        font-size: clamp(1rem, 0.92rem + 0.45vw, 1.1rem);
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .laptop-wrap {
+        position: relative;
+        display: flex;
+        justify-content: center;
+      }
+
+      .laptop-glow {
+        position: absolute;
+        width: 78%;
+        height: 66%;
+        border-radius: 28px;
+        background: radial-gradient(circle, rgba(121, 215, 255, 0.2), rgba(45, 91, 255, 0.1), transparent 75%);
+        filter: blur(8px);
+        top: 10%;
+      }
+
+      .laptop {
+        width: min(540px, 100%);
+        position: relative;
+      }
+
+      .screen {
+        border-radius: 22px;
+        padding: 18px;
+        background: linear-gradient(145deg, rgba(6, 16, 36, 0.98), rgba(12, 26, 56, 0.96));
+        border: 1px solid rgba(161, 209, 255, 0.3);
+        box-shadow: 0 26px 50px rgba(2, 8, 25, 0.5);
+      }
+
+      .screen-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+
+      .screen-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(208, 231, 255, 0.62);
+      }
+
+      .metric-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .metric {
+        border-radius: 10px;
+        padding: 10px;
+        border: 1px solid rgba(158, 201, 255, 0.22);
+        background: rgba(20, 45, 92, 0.52);
+      }
+
+      .metric-label {
+        font-size: 0.7rem;
+        color: #aac2ef;
+      }
+
+      .metric-value {
+        font-weight: 700;
+        font-size: 0.9rem;
+        color: #f7fbff;
+      }
+
+      .chart {
+        border-radius: 12px;
+        border: 1px solid rgba(155, 201, 255, 0.26);
+        background: linear-gradient(180deg, rgba(22, 47, 93, 0.55), rgba(12, 26, 52, 0.55));
+        padding: 12px;
+      }
+
+      .chart svg {
+        width: 100%;
+        height: 140px;
+      }
+
+      .laptop-base {
+        width: 80%;
+        height: 14px;
+        margin: 10px auto 0;
+        border-radius: 0 0 20px 20px;
+        background: linear-gradient(180deg, #8ca3cb, #4b6289 58%, #2a3a57);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 12px 24px rgba(2, 8, 25, 0.48);
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .card {
+        border-radius: var(--radius-lg);
+        padding: 24px;
+        transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(154, 201, 255, 0.45);
+        box-shadow: 0 22px 40px rgba(4, 12, 33, 0.52);
+      }
+
+      .card h3 {
+        font-size: 1.06rem;
+        margin-bottom: 10px;
+      }
+
+      .card p {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+      }
+
+      .features {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .feature-icon {
+        width: 42px;
+        height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        margin-bottom: 14px;
+        font-weight: 700;
+        color: #f8fcff;
+        background: linear-gradient(135deg, rgba(121, 215, 255, 0.4), rgba(45, 91, 255, 0.55));
+      }
+
+      .testimonials {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .testimonial-quote {
+        color: #d6e5ff;
+        margin-bottom: 14px;
+      }
+
+      .testimonial-name {
+        font-weight: 600;
+      }
+
+      .contact-wrap {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      .contact-info,
+      .contact-form {
+        border-radius: var(--radius-lg);
+        padding: 28px;
+      }
+
+      .contact-info p {
+        color: var(--text-secondary);
+        margin: 10px 0 24px;
+      }
+
+      .whatsapp {
+        width: fit-content;
+      }
+
+      form {
+        display: grid;
+        gap: 14px;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        border: 1px solid rgba(166, 208, 255, 0.28);
+        background: rgba(9, 22, 48, 0.6);
+        color: #f7fbff;
+        border-radius: var(--radius-md);
+        padding: 13px 14px;
+        font-size: 0.95rem;
+        outline: none;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      input:focus,
+      textarea:focus {
+        border-color: rgba(121, 215, 255, 0.72);
+        box-shadow: 0 0 0 3px rgba(121, 215, 255, 0.14);
+      }
+
+      textarea {
+        min-height: 130px;
+        resize: vertical;
+      }
+
+      footer {
+        padding: 28px 0 40px;
+      }
+
+      .footer-wrap {
+        border-top: 1px solid rgba(165, 205, 255, 0.22);
+        padding-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        color: #bad0ef;
+        font-size: 0.93rem;
+      }
+
+      @media (max-width: 1024px) {
+        .hero-grid,
+        .contact-wrap {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-grid {
+          gap: 34px;
+        }
+
+        .laptop {
+          max-width: 620px;
+        }
+
+        .features {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 860px) {
+        .grid-3 {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .testimonials {
+          grid-template-columns: 1fr;
+        }
+
+        .navbar {
+          border-radius: 18px;
+          flex-wrap: wrap;
+          justify-content: center;
+          padding: 14px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        section {
+          padding: 72px 0;
+        }
+
+        .menu {
+          width: 100%;
+          justify-content: center;
+          flex-wrap: wrap;
+          gap: 10px 16px;
+        }
+
+        .grid-3,
+        .features {
+          grid-template-columns: 1fr;
+        }
+
+        .contact-info,
+        .contact-form,
+        .card {
+          padding: 22px;
+        }
+
+        .hero {
+          padding-top: 56px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="navbar-wrap container">
+      <nav class="navbar glass">
+        <a class="brand" href="#home">PrimeCart Solutions</a>
+        <ul class="menu">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Get Started</a>
+      </nav>
+    </div>
+
+    <main id="home">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow">Ecommerce Growth Agency</span>
+            <h1>Build, Launch, and Scale High-Converting Ecommerce Brands</h1>
+            <p>
+              PrimeCart Solutions partners with ambitious founders to craft premium storefronts,
+              streamline operations, and unlock predictable revenue growth across modern ecommerce channels.
+            </p>
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-primary">Get Started</a>
+              <a href="#services" class="btn btn-outline">View Services</a>
+            </div>
+          </div>
+
+          <div class="laptop-wrap">
+            <div class="laptop-glow"></div>
+            <div class="laptop" aria-label="Ecommerce analytics dashboard preview">
+              <div class="screen">
+                <div class="screen-top">
+                  <strong style="font-size: 0.88rem; font-weight: 600">Sales Overview</strong>
+                  <span class="screen-dot"></span>
+                </div>
+
+                <div class="metric-row">
+                  <div class="metric">
+                    <div class="metric-label">Revenue</div>
+                    <div class="metric-value">$84,260</div>
+                  </div>
+                  <div class="metric">
+                    <div class="metric-label">Orders</div>
+                    <div class="metric-value">1,284</div>
+                  </div>
+                  <div class="metric">
+                    <div class="metric-label">Conversion</div>
+                    <div class="metric-value">4.8%</div>
+                  </div>
+                </div>
+
+                <div class="chart">
+                  <svg viewBox="0 0 600 160" role="img" aria-label="Revenue trend graph">
+                    <defs>
+                      <linearGradient id="lineFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="rgba(121,215,255,0.45)" />
+                        <stop offset="100%" stop-color="rgba(121,215,255,0.03)" />
+                      </linearGradient>
+                    </defs>
+                    <g opacity="0.25" stroke="#9ac4ff" stroke-width="1">
+                      <line x1="0" y1="20" x2="600" y2="20" />
+                      <line x1="0" y1="55" x2="600" y2="55" />
+                      <line x1="0" y1="90" x2="600" y2="90" />
+                      <line x1="0" y1="125" x2="600" y2="125" />
+                    </g>
+                    <path
+                      d="M0 130 C 60 118, 85 108, 120 95 C 150 84, 190 90, 220 82 C 260 71, 290 52, 320 58 C 350 64, 390 74, 420 66 C 460 56, 500 31, 540 38 C 568 42, 586 30, 600 20 L 600 160 L 0 160 Z"
+                      fill="url(#lineFill)"
+                    ></path>
+                    <path
+                      d="M0 130 C 60 118, 85 108, 120 95 C 150 84, 190 90, 220 82 C 260 71, 290 52, 320 58 C 350 64, 390 74, 420 66 C 460 56, 500 31, 540 38 C 568 42, 586 30, 600 20"
+                      fill="none"
+                      stroke="#79d7ff"
+                      stroke-width="4"
+                      stroke-linecap="round"
+                    ></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services">
+        <div class="container">
+          <h2 class="section-title">Services Built for Ecommerce Performance</h2>
+          <p class="section-subtitle">
+            End-to-end execution designed to improve conversion, simplify operations, and scale your online sales ecosystem.
+          </p>
+          <div class="grid-3">
+            <article class="card glass">
+              <h3>Shopify Store Development</h3>
+              <p>Custom storefront architecture with high-speed performance and conversion-first structure.</p>
+            </article>
+            <article class="card glass">
+              <h3>Dropshipping Setup</h3>
+              <p>Reliable supplier integration, order workflows, and scalable product sourcing systems.</p>
+            </article>
+            <article class="card glass">
+              <h3>Ecommerce Website Design</h3>
+              <p>Premium visual design that strengthens brand trust and keeps users engaged.</p>
+            </article>
+            <article class="card glass">
+              <h3>Marketplace Setup</h3>
+              <p>Seamless onboarding for channels like Amazon and Etsy with optimized catalog structure.</p>
+            </article>
+            <article class="card glass">
+              <h3>Product Upload &amp; Automation</h3>
+              <p>Structured listing management and automation flows to reduce manual operational load.</p>
+            </article>
+            <article class="card glass">
+              <h3>Graphic Design for Ecommerce</h3>
+              <p>Sales-focused product visuals, banners, and promotional assets for every campaign touchpoint.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="container">
+          <h2 class="section-title">Why Choose PrimeCart Solutions</h2>
+          <p class="section-subtitle">
+            We combine execution speed, premium design standards, and commercial strategy to build momentum for your store.
+          </p>
+          <div class="grid-3 features">
+            <article class="card glass">
+              <div class="feature-icon">⚡</div>
+              <h3>Fast Delivery</h3>
+              <p>Structured timelines and efficient production workflows keep your project moving quickly.</p>
+            </article>
+            <article class="card glass">
+              <div class="feature-icon">✦</div>
+              <h3>Professional Design</h3>
+              <p>Clean, premium interfaces crafted to increase trust and improve conversion rates.</p>
+            </article>
+            <article class="card glass">
+              <div class="feature-icon">↗</div>
+              <h3>Growth Focused</h3>
+              <p>Every decision is aligned with revenue, retention, and long-term ecommerce scalability.</p>
+            </article>
+            <article class="card glass">
+              <div class="feature-icon">▣</div>
+              <h3>Mobile Optimized</h3>
+              <p>Responsive experiences engineered for high-intent shoppers on every screen size.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <h2 class="section-title">Client Results</h2>
+          <p class="section-subtitle">Trusted by growing ecommerce brands that need dependable execution and measurable outcomes.</p>
+          <div class="grid-3 testimonials">
+            <article class="card glass">
+              <p class="testimonial-quote">
+                “PrimeCart Solutions rebuilt our storefront and improved our conversion rate in under a month. The process was smooth and highly professional.”
+              </p>
+              <p class="testimonial-name">— Ayesha R., Beauty Brand Founder</p>
+            </article>
+            <article class="card glass">
+              <p class="testimonial-quote">
+                “From product uploads to design and automation, their team handled everything with precision. Our weekly sales trend is now consistently higher.”
+              </p>
+              <p class="testimonial-name">— David M., Lifestyle Store Owner</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container contact-wrap">
+          <div class="contact-info glass">
+            <h2 class="section-title" style="margin-bottom: 8px">Let’s Scale Your Ecommerce Brand</h2>
+            <p>Share your goals and we’ll suggest the right strategy to launch or optimize your store.</p>
+            <a class="btn btn-outline whatsapp" href="https://wa.me/15550000000" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+          </div>
+
+          <div class="contact-form glass">
+            <form>
+              <input type="text" name="name" placeholder="Your Name" required />
+              <input type="email" name="email" placeholder="Your Email" required />
+              <textarea name="message" placeholder="Tell us about your project" required></textarea>
+              <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-wrap">
+        <p><strong>PrimeCart Solutions</strong> — Premium ecommerce growth and execution partner.</p>
+        <p>© 2026 PrimeCart Solutions. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
